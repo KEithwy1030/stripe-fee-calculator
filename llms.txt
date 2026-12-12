@@ -1,0 +1,7 @@
+# Stripe Fee Calculator
+
+> Free calculator for Stripe US card fees. Enter what a customer pays to see the fee and payout, or enter the amount you want to keep to get the exact price to charge. Domestic cards 2.9% + 30c, international cards +1.5%, currency conversion +1%. Independent tool, not affiliated with Stripe.
+
+## Pages
+- [Stripe Fee Calculator](https://stripe-fee-calculator.vercel.app/): fee, payout and reverse pricing for domestic and international cards, with a quick table for common amounts.
+- [Privacy](https://stripe-fee-calculator.vercel.app/privacy.html): what the site collects.
