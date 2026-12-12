@@ -1,1 +1,228 @@
-<!doctype html><title>Stripe Fee Calculator</title><h1>Stripe Fee Calculator</h1>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe Fee Calculator — What Stripe Takes, What You Keep</title>
+<meta name="description" content="Free Stripe fee calculator for US accounts. Enter an amount to see the fee and your payout, or enter what you want to keep and get the exact price to charge. Domestic, international and currency-conversion rates included.">
+<link rel="canonical" href="https://stripe-fee-calculator.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stripe Fee Calculator — What Stripe Takes, What You Keep">
+<meta property="og:description" content="See the fee and your payout for any amount, or work backwards from the amount you want to keep. US rates: 2.9% + 30¢ domestic, +1.5% international, +1% currency conversion.">
+<meta property="og:url" content="https://stripe-fee-calculator.vercel.app/">
+<meta property="og:image" content="https://stripe-fee-calculator.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stripe Fee Calculator — What Stripe Takes, What You Keep">
+<meta name="twitter:description" content="Fee, payout and reverse pricing for Stripe US card payments. Free, no sign-up.">
+<meta name="twitter:image" content="https://stripe-fee-calculator.vercel.app/assets/og-image.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Stripe Fee Calculator","url":"https://stripe-fee-calculator.vercel.app/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculates Stripe US card fees and payouts, and the price to charge to net a target amount."}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PLACEHOLDER');
+</script>
+<style>
+:root{--paper:#FAFAF6;--ink:#14201A;--green:#0E7C4A;--green-d:#0A5F39;--amber:#E8A33D;--mint:#EAF4EE;--line:#DCE5DE;--muted:#5A6B60}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 56px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px}
+.wordmark{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.14em;font-size:17px}
+.wordmark small{display:block;letter-spacing:.02em;font-weight:500;color:var(--muted);font-size:12px}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,5.4vw,44px);line-height:1.12;margin:0 0 12px}
+h1 .hl{background:linear-gradient(transparent 62%,rgba(232,163,61,.45) 62%)}
+.lede{font-size:17px;color:#33443A;max-width:640px;margin:0 0 26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 6px 24px rgba(20,32,26,.06);margin-bottom:22px}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs button{flex:1;padding:11px;border:1px solid var(--line);background:var(--paper);border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer;color:var(--muted)}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 8px}
+.amount{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:#fff}
+.amount:focus-within{border-color:var(--green)}
+.amount span{font-family:"Space Grotesk",sans-serif;font-size:22px;color:var(--muted)}
+.amount input{flex:1;border:0;outline:0;font:700 30px "Space Grotesk",sans-serif;padding:12px 8px;width:100%;font-variant-numeric:tabular-nums;background:transparent;color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;padding:10px 6px;border:0;background:#fff;font:500 14px Inter,sans-serif;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--mint);color:var(--green-d);font-weight:600}
+.check{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;font-weight:500}
+.check input{width:18px;height:18px;accent-color:var(--green)}
+.receipt{margin-top:22px;background:var(--mint);border:1px dashed #B9D6C4;border-radius:12px;padding:18px 20px}
+.row{display:flex;justify-content:space-between;padding:5px 0;font-variant-numeric:tabular-nums}
+.row.big{font-family:"Space Grotesk",sans-serif;font-size:24px;font-weight:700;border-top:1px solid #B9D6C4;margin-top:8px;padding-top:12px}
+.row .k{color:#33443A}
+.rate-note{font-size:13px;color:var(--muted);margin-top:10px}
+.copy{margin-top:14px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:active{transform:translateY(1px)}
+h2{font-family:"Space Grotesk",sans-serif;font-size:24px;margin:34px 0 12px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--mint);font-size:13px;color:var(--green-d)}
+tr:last-child td{border-bottom:0}
+p{color:#33443A}
+.faq h3{font-size:16px;margin:20px 0 6px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted)}
+footer a{color:var(--green-d)}
+.disclaimer{font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo" aria-hidden="true">%</div>
+  <div class="wordmark">FEELEDGER<small>Stripe fee calculator</small></div>
+</header>
+
+<h1>Stripe fee calculator: what Stripe takes, <span class="hl">what you keep</span></h1>
+<p class="lede">Enter what your customer pays and see the fee and your payout — or flip it around: enter what you want to keep and get the exact price to charge. US card rates, checked against Stripe's official pricing page.</p>
+
+<div class="card">
+  <div class="tabs" role="tablist">
+    <button id="tabFwd" class="on" type="button">Customer pays → I keep</button>
+    <button id="tabRev" type="button">I want to keep → charge</button>
+  </div>
+  <label for="amt" id="amtLabel">Customer pays (USD)</label>
+  <div class="amount"><span>$</span><input id="amt" type="number" inputmode="decimal" min="0" step="0.01" value="100"></div>
+  <div class="opts">
+    <div>
+      <label>Card type</label>
+      <div class="seg" id="cardSeg">
+        <button type="button" data-v="domestic" class="on">Domestic card</button>
+        <button type="button" data-v="intl">International card</button>
+      </div>
+    </div>
+    <div>
+      <label>Currency conversion</label>
+      <label class="check"><input type="checkbox" id="fx"> Conversion required (+1%)</label>
+    </div>
+  </div>
+  <div class="receipt" aria-live="polite">
+    <div class="row"><span class="k" id="r1k">Customer pays</span><span id="r1v">$100.00</span></div>
+    <div class="row"><span class="k" id="r2k">Stripe fee</span><span id="r2v">−$3.20</span></div>
+    <div class="row big"><span class="k" id="r3k">You keep</span><span id="r3v">$96.80</span></div>
+    <div class="rate-note" id="rateNote"></div>
+  </div>
+  <button class="copy" id="copyBtn" type="button">Copy result</button>
+</div>
+
+<h2>Stripe US card fees at a glance</h2>
+<table>
+<tr><th>Payment</th><th>Rate</th><th>Fee on $100</th><th>You keep</th></tr>
+<tr><td>Domestic card</td><td>2.9% + 30¢</td><td>$3.20</td><td>$96.80</td></tr>
+<tr><td>International card</td><td>4.4% + 30¢</td><td>$4.70</td><td>$95.30</td></tr>
+<tr><td>International + currency conversion</td><td>5.4% + 30¢</td><td>$5.70</td><td>$94.30</td></tr>
+<tr><td>Domestic + currency conversion</td><td>3.9% + 30¢</td><td>$4.20</td><td>$95.80</td></tr>
+</table>
+<p>Base rate is 2.9% + 30¢ per successful transaction for domestic cards on a US Stripe account. International cards add 1.5%; currency conversion adds 1% when it is required. The two add-ons stack. Rates last checked December 12, 2026 against <a href="https://stripe.com/pricing" rel="noopener">Stripe's official pricing page</a> and <a href="https://stripe.com/payments/pricing" rel="noopener">Payments pricing details</a>. Accounts outside the US have different rates — check your own country's pricing page.</p>
+
+<h2>Quick table: what you keep</h2>
+<table id="quick">
+<tr><th>Customer pays</th><th>Domestic fee</th><th>You keep</th><th>International fee</th><th>You keep</th></tr>
+</table>
+
+<div class="faq">
+<h2>Common questions</h2>
+<h3>How do I charge so I net exactly $100?</h3>
+<p>Use the "I want to keep" tab above. For a domestic card the math is (100 + 0.30) ÷ (1 − 0.029) = $103.30. Charging $103.30 leaves a $3.30 fee and exactly $100.00 in your balance.</p>
+<h3>Does Stripe refund the fee when I refund a customer?</h3>
+<p>No. Per Stripe's pricing page, the payment processing and currency conversion fees from the original transaction are not returned when you issue a refund.</p>
+<h3>Why is my effective rate higher than 2.9%?</h3>
+<p>The fixed 30¢ weighs more on small charges: on a $10 payment the fee is $0.59, which is 5.9% of the charge. The calculator shows the effective percentage for your amount.</p>
+<h3>Are there other Stripe fees this doesn't cover?</h3>
+<p>Yes — this tool covers standard online card payments for US accounts. Manually entered cards, ACH, BNPL, Billing, Connect and dispute fees are priced separately on Stripe's pricing page.</p>
+</div>
+
+<footer>
+<p>More free tools from the same maker: <a href="https://etsy-fee-calculator-two.vercel.app/">Etsy fee calculator</a> — what an Etsy sale really leaves you after fees; <a href="https://llms-txt-generator-bice.vercel.app/">llms.txt generator</a> — build an llms.txt file for your site in minutes.</p>
+<p><a href="/privacy.html">Privacy</a> · Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p>
+<p class="disclaimer">Independent tool, not affiliated with or endorsed by Stripe, Inc. Figures are estimates based on published US rates; your actual fees depend on your account, payment method and Stripe's current pricing.</p>
+</footer>
+</div>
+
+<script>
+var mode='fwd', card='domestic';
+var amt=document.getElementById('amt'), fx=document.getElementById('fx');
+function rate(){ var r=0.029; if(card==='intl') r+=0.015; if(fx.checked) r+=0.01; return r; }
+function money(n){ return '$'+n.toFixed(2); }
+function calc(){
+  var v=parseFloat(amt.value); if(isNaN(v)||v<0) v=0;
+  var r=rate(), fixed=0.30;
+  var r1k=document.getElementById('r1k'),r2k=document.getElementById('r2k'),r3k=document.getElementById('r3k');
+  var r1v=document.getElementById('r1v'),r2v=document.getElementById('r2v'),r3v=document.getElementById('r3v');
+  var charge, fee, keep;
+  if(mode==='fwd'){
+    charge=v; fee=Math.round((charge*r+fixed)*100)/100; keep=charge-fee;
+    r1k.textContent='Customer pays'; r2k.textContent='Stripe fee'; r3k.textContent='You keep';
+  }else{
+    keep=v;
+    charge=Math.ceil(((keep+fixed)/(1-r))*100)/100;
+    fee=Math.round((charge*r+fixed)*100)/100;
+    while(charge-fee<keep-0.0001){ charge=Math.round((charge+0.01)*100)/100; fee=Math.round((charge*r+fixed)*100)/100; }
+    r1k.textContent='Charge your customer'; r2k.textContent='Stripe fee'; r3k.textContent='You keep';
+  }
+  r1v.textContent=money(charge); r2v.textContent='−'+money(fee); r3v.textContent=money(charge-fee);
+  var pct=charge>0?(fee/charge*100):0;
+  document.getElementById('rateNote').textContent='Rate applied: '+(r*100).toFixed(1)+'% + 30¢ ('+(card==='intl'?'international':'domestic')+' card'+(fx.checked?', with currency conversion':'')+'). Effective fee on this charge: '+pct.toFixed(2)+'%.';
+  return {charge:charge,fee:fee,keep:charge-fee};
+}
+var fired=false;
+function onChange(){ calc(); if(!fired){ fired=true; try{ if(typeof gtag==='function') gtag('event','calculate'); }catch(e){} } }
+amt.addEventListener('input',onChange);
+fx.addEventListener('change',onChange);
+document.querySelectorAll('#cardSeg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#cardSeg button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on'); card=b.dataset.v; onChange();
+  });
+});
+function setMode(m){
+  mode=m;
+  document.getElementById('tabFwd').classList.toggle('on',m==='fwd');
+  document.getElementById('tabRev').classList.toggle('on',m==='rev');
+  document.getElementById('amtLabel').textContent = m==='fwd' ? 'Customer pays (USD)' : 'I want to keep (USD)';
+  onChange();
+}
+document.getElementById('tabFwd').addEventListener('click',function(){setMode('fwd')});
+document.getElementById('tabRev').addEventListener('click',function(){setMode('rev')});
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var r=calc();
+  var txt='Stripe fee calculator: charge '+money(r.charge)+', fee '+money(r.fee)+', you keep '+money(r.keep)+' ('+(rate()*100).toFixed(1)+'% + 30¢, '+(card==='intl'?'international':'domestic')+' card'+(fx.checked?', currency conversion':'')+'). https://stripe-fee-calculator.vercel.app/';
+  var btn=this;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ btn.textContent='Copied!'; setTimeout(function(){btn.textContent='Copy result'},2000); });
+  }
+});
+// quick table
+(function(){
+  var t=document.getElementById('quick');
+  [10,25,50,100,250,500,1000].forEach(function(a){
+    var fd=Math.round((a*0.029+0.30)*100)/100, fi=Math.round((a*0.044+0.30)*100)/100;
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+money(a)+'</td><td>'+money(fd)+'</td><td>'+money(a-fd)+'</td><td>'+money(fi)+'</td><td>'+money(a-fi)+'</td>';
+    t.appendChild(tr);
+  });
+})();
+calc();
+// outbound clicks
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('a'):null;
+  if(a&&a.href&&a.hostname&&a.hostname!==location.hostname){
+    try{ if(typeof gtag==='function') gtag('event','outbound_click',{link_url:a.href}); }catch(err){}
+  }
+});
+</script>
+</body>
+</html>
