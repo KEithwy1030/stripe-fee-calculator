@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe Fees on $1,000 — Fee, Payout and What to Charge</title>
+<meta name="description" content="On a $1,000 charge Stripe keeps $29.30 with a domestic card and you receive $970.70. International, conversion, ACH and net-$1,000 pricing compared.">
+<link rel="canonical" href="https://stripe-fee-calculator.vercel.app/stripe-fees-on-1000.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stripe Fees on $1,000 — Fee, Payout and What to Charge">
+<meta property="og:description" content="On a $1,000 charge Stripe keeps $29.30 with a domestic card and you receive $970.70. International, conversion, ACH and net-$1,000 pricing compared.">
+<meta property="og:url" content="https://stripe-fee-calculator.vercel.app/stripe-fees-on-1000.html">
+<meta property="og:image" content="https://stripe-fee-calculator.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VNMX6HW81T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VNMX6HW81T');</script>
+<style>
+:root{--paper:#FAFAF6;--ink:#14201A;--green:#0E7C4A;--green-d:#0A5F39;--amber:#E8A33D;--mint:#EAF4EE;--line:#DCE5DE;--muted:#5A6B60}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 56px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px}
+.wordmark{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.14em;font-size:17px}
+.wordmark small{display:block;letter-spacing:.02em;font-weight:500;color:var(--muted);font-size:12px}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,5.4vw,44px);line-height:1.12;margin:0 0 12px}
+h1 .hl{background:linear-gradient(transparent 62%,rgba(232,163,61,.45) 62%)}
+.lede{font-size:17px;color:#33443A;max-width:640px;margin:0 0 26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 6px 24px rgba(20,32,26,.06);margin-bottom:22px}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs button{flex:1;padding:11px;border:1px solid var(--line);background:var(--paper);border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer;color:var(--muted)}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 8px}
+.amount{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:#fff}
+.amount:focus-within{border-color:var(--green)}
+.amount span{font-family:"Space Grotesk",sans-serif;font-size:22px;color:var(--muted)}
+.amount input{flex:1;border:0;outline:0;font:700 30px "Space Grotesk",sans-serif;padding:12px 8px;width:100%;font-variant-numeric:tabular-nums;background:transparent;color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;padding:10px 6px;border:0;background:#fff;font:500 14px Inter,sans-serif;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--mint);color:var(--green-d);font-weight:600}
+.check{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;font-weight:500}
+.check input{width:18px;height:18px;accent-color:var(--green)}
+.receipt{margin-top:22px;background:var(--mint);border:1px dashed #B9D6C4;border-radius:12px;padding:18px 20px}
+.row{display:flex;justify-content:space-between;padding:5px 0;font-variant-numeric:tabular-nums}
+.row.big{font-family:"Space Grotesk",sans-serif;font-size:24px;font-weight:700;border-top:1px solid #B9D6C4;margin-top:8px;padding-top:12px}
+.row .k{color:#33443A}
+.rate-note{font-size:13px;color:var(--muted);margin-top:10px}
+.copy{margin-top:14px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:active{transform:translateY(1px)}
+h2{font-family:"Space Grotesk",sans-serif;font-size:24px;margin:34px 0 12px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--mint);font-size:13px;color:var(--green-d)}
+tr:last-child td{border-bottom:0}
+p{color:#33443A}
+.faq h3{font-size:16px;margin:20px 0 6px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted)}
+footer a{color:var(--green-d)}
+.disclaimer{font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo" aria-hidden="true">%</div><div class="wordmark">FEELEDGER<small>Stripe fee calculator</small></div></header>
+<h1>Stripe fees on $1,000: what you actually keep</h1>
+
+<p class="lede"><strong>On a $1,000 charge, Stripe keeps $29.30 and you receive $970.70</strong> with a domestic US card at the standard 2.9% + 30¢ rate. An international card costs $44.30 (you keep $955.70), and international plus currency conversion costs $54.30 (you keep $945.70).</p>
+<h2>$1,000 by payment type</h2>
+<table>
+<tr><th>Payment</th><th>Rate</th><th>Fee on $1,000</th><th>You keep</th><th>Effective rate</th></tr>
+<tr><td>Domestic card</td><td>2.9% + 30¢</td><td>$29.30</td><td>$970.70</td><td>2.93%</td></tr>
+<tr><td>International card</td><td>4.4% + 30¢</td><td>$44.30</td><td>$955.70</td><td>4.43%</td></tr>
+<tr><td>International + currency conversion</td><td>5.4% + 30¢</td><td>$54.30</td><td>$945.70</td><td>5.43%</td></tr>
+<tr><td>Domestic + currency conversion</td><td>3.9% + 30¢</td><td>$39.30</td><td>$960.70</td><td>3.93%</td></tr>
+<tr><td>Manually entered domestic card</td><td>3.4% + 30¢</td><td>$34.30</td><td>$965.70</td><td>3.43%</td></tr>
+<tr><td>ACH Direct Debit</td><td>0.8%, capped at $5.00</td><td>$5.00</td><td>$995.00</td><td>0.50%</td></tr>
+</table>
+<p>At $1,000 the fixed 30¢ is almost irrelevant — the effective rate is 2.93%, barely above the headline 2.9%. That is the opposite of a $10 charge, where the same 30¢ pushes the effective rate to 5.9%. For large tickets the choice of payment method matters far more than the fixed fee: ACH Direct Debit at its $5.00 cap saves $24.30 against a domestic card on every $1,000, at the cost of slower settlement (about 4 business days instead of 2).</p>
+<h2>What to charge to net $1,000</h2>
+<table>
+<tr><th>Payment</th><th>Charge</th><th>Fee</th><th>You keep</th></tr>
+<tr><td>Domestic card</td><td>$1,030.17</td><td>$30.17</td><td>$1,000.00</td></tr>
+<tr><td>International card</td><td>$1,046.34</td><td>$46.34</td><td>$1,000.00</td></tr>
+<tr><td>International + conversion</td><td>$1,057.40</td><td>$57.40</td><td>$1,000.00</td></tr>
+</table>
+<p>The reverse math is (target + 0.30) ÷ (1 − rate). Use the <a href="/">Stripe fee calculator</a> for any other amount, or read how the add-ons work in <a href="/stripe-international-fees.html">Stripe international fees</a>. Remember that refunding a $1,000 charge does not return the $29.30 processing fee, and a dispute adds a $15.00 received fee (plus $15.00 if you counter it) on top of the reversal.</p>
+
+<footer>
+<p><a href="/">Stripe Fee Calculator</a> &middot; <a href="/stripe-fees-on-1000.html">Stripe fees on $1,000</a> &middot; <a href="/stripe-international-fees.html">Stripe international fees</a> &middot; <a href="/privacy.html">Privacy</a> &middot; Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p>
+<p class="disclaimer">Independent tool, not affiliated with or endorsed by Stripe, Inc. Figures are estimates based on published US rates checked against stripe.com/pricing in December 2026; your actual fees depend on your account and payment method.</p>
+</footer>
+</div>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null;if(a&&a.href&&a.hostname&&a.hostname!==location.hostname){try{if(typeof gtag==='function')gtag('event','outbound_click',{link_url:a.href});}catch(err){}}});
+</script>
+</body>
+</html>
