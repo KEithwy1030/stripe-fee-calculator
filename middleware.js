@@ -6,7 +6,7 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const SITE = 'stripe-fee-calculator.vercel.app';
 
 export const config = {
-  matcher: ['/', '/index.html', '/llms.txt', '/robots.txt', '/sitemap.xml'],
+  matcher: ['/', '/index.html', '/llms.txt', '/robots.txt', '/sitemap.xml', '/stripe-fees-on-1000.html', '/stripe-international-fees.html'],
 };
 
 export default function middleware(request, event) {
