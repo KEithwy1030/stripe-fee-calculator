@@ -129,9 +129,17 @@ footer a{color:var(--green-d)}
 </table>
 <p>Base rate is 2.9% + 30¢ per successful transaction for domestic cards on a US Stripe account. International cards add 1.5%; currency conversion adds 1% when it is required. The two add-ons stack. Rates last checked December 12, 2026 against <a href="https://stripe.com/pricing" rel="noopener">Stripe's official pricing page</a> and <a href="https://stripe.com/payments/pricing" rel="noopener">Payments pricing details</a>. Accounts outside the US have different rates — check your own country's pricing page.</p>
 
-<h2>Quick table: what you keep</h2>
+<h2>Stripe fees on common amounts: $10, $50, $100, $500 and $1,000</h2>
+<p><strong>On a $100 charge, Stripe keeps $3.20 and you receive $96.80</strong> with a domestic card (2.9% + 30&cent;). On $10 the fee is $0.59 and you keep $9.41; on $50 the fee is $1.75 and you keep $48.25; on $500 the fee is $14.80 and you keep $485.20; on $1,000 the fee is $29.30 and you keep $970.70. The full table, including international cards at 4.4% + 30&cent;, is below.</p>
 <table id="quick">
-<tr><th>Customer pays</th><th>Domestic fee</th><th>You keep</th><th>International fee</th><th>You keep</th></tr>
+<tr><th>Customer pays</th><th>Domestic fee (2.9% + 30&cent;)</th><th>You keep</th><th>International fee (4.4% + 30&cent;)</th><th>You keep</th></tr>
+<tr><td>$10.00</td><td>$0.59</td><td>$9.41</td><td>$0.74</td><td>$9.26</td></tr>
+<tr><td>$25.00</td><td>$1.03</td><td>$23.97</td><td>$1.40</td><td>$23.60</td></tr>
+<tr><td>$50.00</td><td>$1.75</td><td>$48.25</td><td>$2.50</td><td>$47.50</td></tr>
+<tr><td>$100.00</td><td>$3.20</td><td>$96.80</td><td>$4.70</td><td>$95.30</td></tr>
+<tr><td>$250.00</td><td>$7.55</td><td>$242.45</td><td>$11.30</td><td>$238.70</td></tr>
+<tr><td>$500.00</td><td>$14.80</td><td>$485.20</td><td>$22.30</td><td>$477.70</td></tr>
+<tr><td>$1,000.00</td><td>$29.30</td><td>$970.70</td><td>$44.30</td><td>$955.70</td></tr>
 </table>
 
 <div class="faq">
@@ -206,16 +214,7 @@ document.getElementById('copyBtn').addEventListener('click',function(){
     navigator.clipboard.writeText(txt).then(function(){ btn.textContent='Copied!'; setTimeout(function(){btn.textContent='Copy result'},2000); });
   }
 });
-// quick table
-(function(){
-  var t=document.getElementById('quick');
-  [10,25,50,100,250,500,1000].forEach(function(a){
-    var fd=Math.round((a*0.029+0.30)*100)/100, fi=Math.round((a*0.044+0.30)*100)/100;
-    var tr=document.createElement('tr');
-    tr.innerHTML='<td>'+money(a)+'</td><td>'+money(fd)+'</td><td>'+money(a-fd)+'</td><td>'+money(fi)+'</td><td>'+money(a-fi)+'</td>';
-    t.appendChild(tr);
-  });
-})();
+// quick table is static HTML above (crawlable without JavaScript)
 calc();
 // outbound clicks
 document.addEventListener('click',function(e){
