@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://stripe-fee-calculator.vercel.app/sitemap.xml
+Sitemap: https://stripe-fee-calculator-six.vercel.app/sitemap.xml

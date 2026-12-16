@@ -3,7 +3,7 @@
 > Free calculator for Stripe US card fees. Enter what a customer pays to see the fee and payout, or enter the amount you want to keep to get the exact price to charge. Domestic cards 2.9% + 30c, international cards +1.5%, currency conversion +1%. Independent tool, not affiliated with Stripe.
 
 ## Pages
-- [Stripe Fee Calculator](https://stripe-fee-calculator.vercel.app/): fee, payout and reverse pricing for domestic and international cards, with a quick table for common amounts.
-- [Privacy](https://stripe-fee-calculator.vercel.app/privacy.html): what the site collects.
-- [Stripe fees on $1,000](https://stripe-fee-calculator.vercel.app/stripe-fees-on-1000.html): on $1,000 Stripe keeps $29.30 domestic, $44.30 international, $54.30 with conversion; ACH capped at $5.00.
-- [Stripe international fees](https://stripe-fee-calculator.vercel.app/stripe-international-fees.html): +1.5% international cards, +1% currency conversion, stacking to 5.4% + 30c.
+- [Stripe Fee Calculator](https://stripe-fee-calculator-six.vercel.app/): fee, payout and reverse pricing for domestic and international cards, with a quick table for common amounts.
+- [Privacy](https://stripe-fee-calculator-six.vercel.app/privacy.html): what the site collects.
+- [Stripe fees on $1,000](https://stripe-fee-calculator-six.vercel.app/stripe-fees-on-1000.html): on $1,000 Stripe keeps $29.30 domestic, $44.30 international, $54.30 with conversion; ACH capped at $5.00.
+- [Stripe international fees](https://stripe-fee-calculator-six.vercel.app/stripe-international-fees.html): +1.5% international cards, +1% currency conversion, stacking to 5.4% + 30c.
