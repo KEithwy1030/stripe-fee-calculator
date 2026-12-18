@@ -52,8 +52,18 @@ h1 .hl{color:var(--ind)}
 .lede{font-size:16px;color:#3d3a5c;max-width:640px;margin:0 0 22px}
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.85fr);gap:22px;align-items:center;margin-bottom:20px}
 .hero .lede{margin-bottom:0}
-.hero-figure{margin:0}
-.hero-figure img{display:block;width:100%;height:190px;object-fit:cover;object-position:center 42%;border-radius:18px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(23,20,46,.14)}
+.gauge{background:linear-gradient(165deg,#1d1940,#2a2360);color:#fff;border-radius:18px;padding:16px 18px 14px;box-shadow:0 14px 34px rgba(23,20,46,.22);position:relative;overflow:hidden}
+.gauge::before{content:"";position:absolute;top:0;left:18px;right:18px;height:9px;background:repeating-linear-gradient(90deg,#a5b4fc 0 1.5px,transparent 1.5px 14px);opacity:.55}
+.gauge-head{display:flex;justify-content:space-between;gap:8px;font-size:10px;font-weight:800;letter-spacing:.09em;white-space:nowrap;color:#a5b4fc;margin:4px 0 12px}
+.grow{display:grid;grid-template-columns:52px 1fr 58px;gap:10px;align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-variant-numeric:tabular-nums;padding:4px 0}
+.grow .gv{text-align:right;font-weight:700}
+.gtrack{height:12px;background:rgba(255,255,255,.13);border-radius:4px;overflow:hidden}
+.gtrack i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--vio),var(--mint))}
+.gseg{display:flex;height:16px;border-radius:5px;overflow:hidden;margin:14px 0 6px}
+.gseg i{display:block;height:100%}
+.gseg .gk{background:var(--mint)}.gseg .gp{background:var(--vio)}.gseg .gf{background:#f59e0b}
+.gauge p{font-size:12px;color:#c7c3e8;margin:0;line-height:1.45}
+.gauge p b{color:#fff;font-variant-numeric:tabular-nums}
 .panel{background:var(--card);background-image:repeating-linear-gradient(90deg,transparent 0 27px,#efedfa 27px 28px);background-size:100% 10px;background-repeat:no-repeat;background-position:top;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 34px rgba(23,20,46,.08);margin-bottom:20px}
 .tabs{display:flex;gap:6px;background:#efedfa;border-radius:14px;padding:5px;margin-bottom:18px}
 .tabs button{flex:1;padding:11px 6px;border:0;background:transparent;border-radius:10px;font:700 14px Manrope,sans-serif;cursor:pointer;color:var(--mut)}
@@ -106,7 +116,7 @@ a{color:var(--ind);font-weight:700}
 @media(max-width:560px){
  .opts{grid-template-columns:1fr}
  .hero{grid-template-columns:1fr;gap:12px;margin-bottom:16px}
- .hero-figure img{height:118px;border-radius:14px}
+ .gauge{padding:14px 16px 12px}.grow{font-size:12.5px}
  .wrap{padding:16px 14px 48px}
  header{margin-bottom:12px}
  h1{font-size:27px}
@@ -140,7 +150,14 @@ a{color:var(--ind);font-weight:700}
 <h1>Stripe fee calculator: what Stripe takes, <span class="hl">what you keep</span></h1>
 <p class="lede">Type what your customer pays and read your payout at the top — or flip it: enter what you want to keep and get the exact price to charge. US card rates, checked against Stripe's official pricing page.</p>
 </div>
-<figure class="hero-figure"><img src="/assets/stripe-payment-seller.webp" width="1200" height="900" alt="Small online seller checking a successful card payment on her phone beside packed orders and a laptop" fetchpriority="high" decoding="async"></figure>
+<div class="gauge" role="img" aria-label="Effective fee rate at the domestic rate: 5.90 percent on a 10 dollar charge, 3.20 percent on 100 dollars, 2.93 percent on 1,000 dollars">
+<div class="gauge-head"><span>EFFECTIVE RATE</span><span>DOMESTIC 2.9% + 30&cent;</span></div>
+<div class="grow"><span>$10</span><span class="gtrack"><i style="width:91%"></i></span><span class="gv">5.90%</span></div>
+<div class="grow"><span>$100</span><span class="gtrack"><i style="width:49%"></i></span><span class="gv">3.20%</span></div>
+<div class="grow"><span>$1,000</span><span class="gtrack"><i style="width:45%"></i></span><span class="gv">2.93%</span></div>
+<div class="gseg" aria-hidden="true"><i class="gk" style="width:96.8%"></i><i class="gp" style="width:2.9%"></i><i class="gf" style="width:.3%"></i></div>
+<p>On $100 you keep <b>$96.80</b>. The fixed 30&cent; fades as the charge grows — small charges pay the highest rate.</p>
+</div>
 </section>
 
 <div class="panel">
