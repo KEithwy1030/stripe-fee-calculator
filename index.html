@@ -50,6 +50,10 @@ header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
 h1{font-family:Sora,sans-serif;font-size:clamp(29px,5vw,42px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px}
 h1 .hl{color:var(--ind)}
 .lede{font-size:16px;color:#3d3a5c;max-width:640px;margin:0 0 22px}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.85fr);gap:22px;align-items:center;margin-bottom:20px}
+.hero .lede{margin-bottom:0}
+.hero-figure{margin:0}
+.hero-figure img{display:block;width:100%;height:190px;object-fit:cover;object-position:center 42%;border-radius:18px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(23,20,46,.14)}
 .panel{background:var(--card);background-image:repeating-linear-gradient(90deg,transparent 0 27px,#efedfa 27px 28px);background-size:100% 10px;background-repeat:no-repeat;background-position:top;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 34px rgba(23,20,46,.08);margin-bottom:20px}
 .tabs{display:flex;gap:6px;background:#efedfa;border-radius:14px;padding:5px;margin-bottom:18px}
 .tabs button{flex:1;padding:11px 6px;border:0;background:transparent;border-radius:10px;font:700 14px Manrope,sans-serif;cursor:pointer;color:var(--mut)}
@@ -101,6 +105,8 @@ footer p{color:var(--mut)}
 a{color:var(--ind);font-weight:700}
 @media(max-width:560px){
  .opts{grid-template-columns:1fr}
+ .hero{grid-template-columns:1fr;gap:12px;margin-bottom:16px}
+ .hero-figure img{height:118px;border-radius:14px}
  .wrap{padding:16px 14px 48px}
  header{margin-bottom:12px}
  h1{font-size:27px}
@@ -129,8 +135,13 @@ a{color:var(--ind);font-weight:700}
  <div class="wordmark">FEELEDGER<small>Stripe fee calculator</small></div>
 </header>
 
+<section class="hero">
+<div>
 <h1>Stripe fee calculator: what Stripe takes, <span class="hl">what you keep</span></h1>
 <p class="lede">Type what your customer pays and read your payout at the top — or flip it: enter what you want to keep and get the exact price to charge. US card rates, checked against Stripe's official pricing page.</p>
+</div>
+<figure class="hero-figure"><img src="/assets/stripe-payment-seller.webp" width="1200" height="900" alt="Small online seller checking a successful card payment on her phone beside packed orders and a laptop" fetchpriority="high" decoding="async"></figure>
+</section>
 
 <div class="panel">
  <div class="tabs">
