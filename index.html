@@ -224,6 +224,10 @@ a{color:var(--ind);font-weight:700}
 <p>To net exactly $1,000 after a domestic card fee you need to charge $1,030.17. Full breakdown: <a href="/stripe-fees-on-1000.html">Stripe fees on $1,000</a>. Billing, Connect, Terminal and Radar are priced separately and sit outside this calculator.</p>
 
 <div class="faq">
+<h2>Selling a subscription abroad? The fee is the smallest part</h2>
+<p>Take a real small case: a B2B SaaS at $39/month (or $390/year), mostly US customers with a couple in the UK and Germany, choosing between Stripe (2.9% + $0.30), PayPal (2.99% + $0.49) and Whop (2.7% + $0.30). On a $39 charge Stripe takes $1.43 and Whop $1.35 — an 8-cent difference. Annual billing matters more than the provider gap: $390 once costs $11.61 in Stripe fees, while twelve monthly $39 charges cost $17.17, and fewer renewals also means fewer chances for a card to fail.</p>
+<p>What actually bites at that scale is tax, not the percentage. If a customer is in Germany or the UK, you owe VAT on that sale and their accountant will want an invoice with the VAT broken out. Stripe Tax calculates the VAT and puts it on the invoice, but registering and filing in each country is still on you. A merchant of record (Paddle, Lemon Squeezy, Polar, Dodo and similar) takes on the registration and filing as part of its cut, which is why the slightly higher percentage can be the cheaper option once you sell across borders. Whichever route you pick, turn on failed-payment retries (dunning) from day one: at small scale, recovering one failed renewal is worth more than a year of fee differences.</p>
+
 <h2>Common questions</h2>
 <h3>How do I charge so I net exactly $100?</h3>
 <p>Use the "I want to keep" tab. For a domestic card: (100 + 0.30) ÷ (1 − 0.029) = $103.30. Charging $103.30 leaves a $3.30 fee and exactly $100.00.</p>
