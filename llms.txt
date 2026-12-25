@@ -7,3 +7,4 @@
 - [Privacy](https://stripe-fee-calculator-six.vercel.app/privacy.html): what the site collects.
 - [Stripe fees on $1,000](https://stripe-fee-calculator-six.vercel.app/stripe-fees-on-1000.html): on $1,000 Stripe keeps $29.30 domestic, $44.30 international, $54.30 with conversion; ACH capped at $5.00.
 - [Stripe international fees](https://stripe-fee-calculator-six.vercel.app/stripe-international-fees.html): +1.5% international cards, +1% currency conversion, stacking to 5.4% + 30c.
+- [Stripe fees on $100](https://stripe-fee-calculator-six.vercel.app/stripe-fees-on-100.html): on $100 Stripe keeps $3.20 domestic, $4.70 international, $5.70 with conversion; charge $103.30 to net $100.
