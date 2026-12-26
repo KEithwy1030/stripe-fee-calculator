@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe ACH Fees — 0.8% Capped at $5 vs Card Fees</title>
+<meta name="description" content="Stripe ACH Direct Debit costs 0.8% capped at $5.00: $0.80 on $100 and $5.00 on $1,000, versus $3.20 and $29.30 by domestic card.">
+<link rel="canonical" href="https://stripe-fee-calculator-six.vercel.app/stripe-ach-fees.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stripe ACH Fees — 0.8% Capped at $5 vs Card Fees">
+<meta property="og:description" content="Stripe ACH Direct Debit costs 0.8% capped at $5.00: $0.80 on $100 and $5.00 on $1,000, versus $3.20 and $29.30 by domestic card.">
+<meta property="og:url" content="https://stripe-fee-calculator-six.vercel.app/stripe-ach-fees.html">
+<meta property="og:image" content="https://stripe-fee-calculator-six.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VNMX6HW81T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VNMX6HW81T');</script>
+<style>
+:root{--paper:#FAFAF6;--ink:#14201A;--green:#0E7C4A;--green-d:#0A5F39;--amber:#E8A33D;--mint:#EAF4EE;--line:#DCE5DE;--muted:#5A6B60}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 56px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px}
+.wordmark{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.14em;font-size:17px}
+.wordmark small{display:block;letter-spacing:.02em;font-weight:500;color:var(--muted);font-size:12px}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,5.4vw,44px);line-height:1.12;margin:0 0 12px}
+h1 .hl{background:linear-gradient(transparent 62%,rgba(232,163,61,.45) 62%)}
+.lede{font-size:17px;color:#33443A;max-width:640px;margin:0 0 26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 6px 24px rgba(20,32,26,.06);margin-bottom:22px}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs button{flex:1;padding:11px;border:1px solid var(--line);background:var(--paper);border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer;color:var(--muted)}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 8px}
+.amount{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:#fff}
+.amount:focus-within{border-color:var(--green)}
+.amount span{font-family:"Space Grotesk",sans-serif;font-size:22px;color:var(--muted)}
+.amount input{flex:1;border:0;outline:0;font:700 30px "Space Grotesk",sans-serif;padding:12px 8px;width:100%;font-variant-numeric:tabular-nums;background:transparent;color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;padding:10px 6px;border:0;background:#fff;font:500 14px Inter,sans-serif;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--mint);color:var(--green-d);font-weight:600}
+.check{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;font-weight:500}
+.check input{width:18px;height:18px;accent-color:var(--green)}
+.receipt{margin-top:22px;background:var(--mint);border:1px dashed #B9D6C4;border-radius:12px;padding:18px 20px}
+.row{display:flex;justify-content:space-between;padding:5px 0;font-variant-numeric:tabular-nums}
+.row.big{font-family:"Space Grotesk",sans-serif;font-size:24px;font-weight:700;border-top:1px solid #B9D6C4;margin-top:8px;padding-top:12px}
+.row .k{color:#33443A}
+.rate-note{font-size:13px;color:var(--muted);margin-top:10px}
+.copy{margin-top:14px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:active{transform:translateY(1px)}
+h2{font-family:"Space Grotesk",sans-serif;font-size:24px;margin:34px 0 12px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--mint);font-size:13px;color:var(--green-d)}
+tr:last-child td{border-bottom:0}
+p{color:#33443A}
+.faq h3{font-size:16px;margin:20px 0 6px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted)}
+footer a{color:var(--green-d)}
+.disclaimer{font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo" aria-hidden="true">%</div><div class="wordmark">FEELEDGER<small>Stripe fee calculator</small></div></header>
+<h1>Stripe ACH fees: 0.8%, capped at $5</h1>
+
+<p class="lede"><strong>Stripe ACH Direct Debit costs 0.8% per successful payment, capped at $5.00.</strong> On $100 that is $0.80 (you keep $99.20) versus $3.20 by domestic card; on $1,000 it is the $5.00 cap (you keep $995.00) versus $29.30 by card.</p>
+<h2>ACH vs domestic card by amount</h2>
+<table>
+<tr><th>Charge</th><th>ACH fee</th><th>You keep (ACH)</th><th>Card fee (2.9% + 30¢)</th><th>ACH saves</th></tr>
+<tr><td>$100</td><td>$0.80</td><td>$99.20</td><td>$3.20</td><td>$2.40</td></tr>
+<tr><td>$500</td><td>$4.00</td><td>$496.00</td><td>$14.80</td><td>$10.80</td></tr>
+<tr><td>$625</td><td>$5.00</td><td>$620.00</td><td>$18.43</td><td>$13.43</td></tr>
+<tr><td>$1,000</td><td>$5.00</td><td>$995.00</td><td>$29.30</td><td>$24.30</td></tr>
+<tr><td>$5,000</td><td>$5.00</td><td>$4,995.00</td><td>$145.30</td><td>$140.30</td></tr>
+</table>
+<p>The cap starts at $625, because 0.8% of $625 is exactly $5.00. Above that the effective ACH rate keeps falling: 0.50% on $1,000 and 0.10% on $5,000, while the card rate stays at 2.9% + 30¢ however large the invoice. That is why ACH suits large B2B invoices and card suits small tickets. The trade-off is speed and certainty: ACH settlement takes about 4 business days instead of 2 for cards, and a bank debit can fail or be disputed after the fact, so do not ship high-value goods on an uncleared debit.</p>
+<h2>What to charge to net an exact amount by ACH</h2>
+<table>
+<tr><th>You want to keep</th><th>Charge</th><th>ACH fee</th><th>You keep</th></tr>
+<tr><td>$100</td><td>$100.81</td><td>$0.81</td><td>$100.00</td></tr>
+<tr><td>$500</td><td>$504.03</td><td>$4.03</td><td>$500.00</td></tr>
+<tr><td>$1,000</td><td>$1,005.00</td><td>$5.00</td><td>$1,000.00</td></tr>
+</table>
+<p>Below the cap the reverse math is target ÷ (1 − 0.008); once the fee hits $5.00 you simply add $5.00. Optional extras sit outside the 0.8%: Financial Connections bank verification is $1.50 per verification if you use it, and Radar starts at 5¢ per transaction. Compare the card numbers on <a href="/stripe-fees-on-100.html">Stripe fees on $100</a> and <a href="/stripe-fees-on-1000.html">Stripe fees on $1,000</a>, or run any amount in the <a href="/">Stripe fee calculator</a>.</p>
+
+<footer>
+<p><a href="/">Stripe Fee Calculator</a> &middot; <a href="/stripe-fees-on-100.html">Stripe fees on $100</a> &middot; <a href="/stripe-fees-on-1000.html">Stripe fees on $1,000</a> &middot; <a href="/stripe-ach-fees.html">Stripe ACH fees</a> &middot; <a href="/stripe-international-fees.html">Stripe international fees</a> &middot; <a href="/privacy.html">Privacy</a> &middot; Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p>
+<p class="disclaimer">Independent tool, not affiliated with or endorsed by Stripe, Inc. Figures are estimates based on published US rates checked against stripe.com/pricing in December 2026; your actual fees depend on your account and payment method.</p>
+</footer>
+</div>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null;if(a&&a.href&&a.hostname&&a.hostname!==location.hostname){try{if(typeof gtag==='function')gtag('event','outbound_click',{link_url:a.href});}catch(err){}}});
+</script>
+</body>
+</html>
