@@ -9,3 +9,4 @@
 - [Stripe international fees](https://stripe-fee-calculator-six.vercel.app/stripe-international-fees.html): +1.5% international cards, +1% currency conversion, stacking to 5.4% + 30c.
 - [Stripe fees on $100](https://stripe-fee-calculator-six.vercel.app/stripe-fees-on-100.html): on $100 Stripe keeps $3.20 domestic, $4.70 international, $5.70 with conversion; charge $103.30 to net $100.
 - [Stripe ACH fees](https://stripe-fee-calculator-six.vercel.app/stripe-ach-fees.html): ACH Direct Debit 0.8% capped at $5.00; $0.80 on $100 and $5.00 on $1,000 versus $3.20 and $29.30 by domestic card.
+- [Stripe Invoicing fees](https://stripe-fee-calculator-six.vercel.app/stripe-invoicing-fees.html): Invoicing Starter adds 0.4% per paid invoice on top of processing; $1,000 by card totals $33.30, by ACH $9.00.
