@@ -12,3 +12,4 @@
 - [Stripe Invoicing fees](https://stripe-fee-calculator-six.vercel.app/stripe-invoicing-fees.html): Invoicing Starter adds 0.4% per paid invoice on top of processing; $1,000 by card totals $33.30, by ACH $9.00.
 - [Stripe fees on $500](https://stripe-fee-calculator-six.vercel.app/stripe-fees-on-500.html): on $500 Stripe keeps $14.80 domestic, $22.30 international, $27.30 with conversion; ACH $4.00; charge $515.24 to net $500 by card.
 - [Stripe fees on $50](https://stripe-fee-calculator-six.vercel.app/stripe-fees-on-50.html): on $50 Stripe keeps $1.75 domestic, $2.50 international, $3.00 with conversion; ACH $0.40; charge $51.80 to net $50 by card.
+- [Stripe dispute fee](https://stripe-fee-calculator-six.vercel.app/stripe-dispute-fee.html): $15 dispute received fee plus $15 to counter (returned on a win); a lost $100 dispute deducts $130.00.
