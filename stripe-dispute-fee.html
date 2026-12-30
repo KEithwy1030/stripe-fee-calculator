@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe Dispute Fee — $15 Received + $15 to Counter (2026)</title>
+<meta name="description" content="A Stripe dispute costs a $15 received fee, plus $15 more if you counter it (returned only if you win). What a chargeback really costs on $50, $100, $500 and $1,000 sales.">
+<link rel="canonical" href="https://stripe-fee-calculator-six.vercel.app/stripe-dispute-fee.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stripe Dispute Fee — $15 Received + $15 to Counter (2026)">
+<meta property="og:description" content="A Stripe dispute costs a $15 received fee, plus $15 more if you counter it (returned only if you win). What a chargeback really costs on $50, $100, $500 and $1,000 sales.">
+<meta property="og:url" content="https://stripe-fee-calculator-six.vercel.app/stripe-dispute-fee.html">
+<meta property="og:image" content="https://stripe-fee-calculator-six.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VNMX6HW81T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VNMX6HW81T');</script>
+<style>
+:root{--paper:#FAFAF6;--ink:#14201A;--green:#0E7C4A;--green-d:#0A5F39;--amber:#E8A33D;--mint:#EAF4EE;--line:#DCE5DE;--muted:#5A6B60}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 56px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px}
+.wordmark{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.14em;font-size:17px}
+.wordmark small{display:block;letter-spacing:.02em;font-weight:500;color:var(--muted);font-size:12px}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,5.4vw,44px);line-height:1.12;margin:0 0 12px}
+h1 .hl{background:linear-gradient(transparent 62%,rgba(232,163,61,.45) 62%)}
+.lede{font-size:17px;color:#33443A;max-width:640px;margin:0 0 26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 6px 24px rgba(20,32,26,.06);margin-bottom:22px}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs button{flex:1;padding:11px;border:1px solid var(--line);background:var(--paper);border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer;color:var(--muted)}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 8px}
+.amount{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:#fff}
+.amount:focus-within{border-color:var(--green)}
+.amount span{font-family:"Space Grotesk",sans-serif;font-size:22px;color:var(--muted)}
+.amount input{flex:1;border:0;outline:0;font:700 30px "Space Grotesk",sans-serif;padding:12px 8px;width:100%;font-variant-numeric:tabular-nums;background:transparent;color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;padding:10px 6px;border:0;background:#fff;font:500 14px Inter,sans-serif;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--mint);color:var(--green-d);font-weight:600}
+.check{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;font-weight:500}
+.check input{width:18px;height:18px;accent-color:var(--green)}
+.receipt{margin-top:22px;background:var(--mint);border:1px dashed #B9D6C4;border-radius:12px;padding:18px 20px}
+.row{display:flex;justify-content:space-between;padding:5px 0;font-variant-numeric:tabular-nums}
+.row.big{font-family:"Space Grotesk",sans-serif;font-size:24px;font-weight:700;border-top:1px solid #B9D6C4;margin-top:8px;padding-top:12px}
+.row .k{color:#33443A}
+.rate-note{font-size:13px;color:var(--muted);margin-top:10px}
+.copy{margin-top:14px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:active{transform:translateY(1px)}
+h2{font-family:"Space Grotesk",sans-serif;font-size:24px;margin:34px 0 12px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--mint);font-size:13px;color:var(--green-d)}
+tr:last-child td{border-bottom:0}
+p{color:#33443A}
+.faq h3{font-size:16px;margin:20px 0 6px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted)}
+footer a{color:var(--green-d)}
+.disclaimer{font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo" aria-hidden="true">%</div><div class="wordmark">FEELEDGER<small>Stripe fee calculator</small></div></header>
+<h1>Stripe dispute fee: $15 to receive one, $15 more to fight it</h1>
+
+<p class="lede"><strong>A card dispute (chargeback) on Stripe costs a $15.00 dispute received fee the moment it opens, and another $15.00 dispute countered fee if you respond with evidence yourself.</strong> Win and Stripe returns the disputed amount and the countered fee — but never the received fee. Lose, or don't respond, and the disputed amount is gone on top of the fees.</p>
+<h2>The two fees, and when you get them back</h2>
+<table>
+<tr><th>Fee</th><th>US amount</th><th>Charged when</th><th>Returned if you win?</th></tr>
+<tr><td>Dispute received fee</td><td>$15.00</td><td>The card issuer opens the dispute</td><td>No</td></tr>
+<tr><td>Dispute countered fee</td><td>$15.00</td><td>You submit evidence manually</td><td>Yes</td></tr>
+<tr><td>Smart Disputes (Stripe responds for you)</td><td>30% of disputed amount</td><td>Only on disputes it wins</td><td>Charged only on a win</td></tr>
+</table>
+<p>Both flat fees are listed on Stripe's US pricing page under Dispute management, checked 2026-12-30. The original processing fee on the sale is not returned either way. That makes the cheapest possible dispute $15.00 in fees, a lost fight $30.00 in fees plus the sale amount, and a won fight $15.00 plus the processing fee you already paid.</p>
+<h2>What a dispute costs by sale size</h2>
+<table>
+<tr><th>Sale</th><th>Don't respond</th><th>Counter and lose</th><th>Counter and win</th><th>Smart Disputes win</th></tr>
+<tr><td>$50</td><td>$65.00 deducted</td><td>$80.00 deducted</td><td>$16.75 net cost</td><td>$31.75 net cost</td></tr>
+<tr><td>$100</td><td>$115.00 deducted</td><td>$130.00 deducted</td><td>$18.20 net cost</td><td>$48.20 net cost</td></tr>
+<tr><td>$500</td><td>$515.00 deducted</td><td>$530.00 deducted</td><td>$29.80 net cost</td><td>$179.80 net cost</td></tr>
+<tr><td>$1,000</td><td>$1,015.00 deducted</td><td>$1,030.00 deducted</td><td>$44.30 net cost</td><td>$344.30 net cost</td></tr>
+</table>
+<p>"Deducted" is the disputed amount reversed plus the fees; "net cost" on a win is the $15.00 received fee plus the original processing fee (2.9% + 30¢ domestic: $1.75 on $50, $3.20 on $100, $14.80 on $500, $29.30 on $1,000), since the amount and countered fee come back. Smart Disputes replaces the countered fee with 30% of the amount on a win, which is cheaper than countering yourself only below a $50 sale — at $500 it costs $150.00 against a $15.00 countered fee you would have got back anyway.</p>
+<h2>Dispute vs refund</h2>
+<p>Refunding before a dispute opens costs only the processing fee Stripe keeps: $1.75 on a $50 sale, $3.20 on $100. Once a dispute opens, even a perfect outcome costs at least $15.00 more than that. On small tickets the flat fees dominate: a lost dispute on a <a href="/stripe-fees-on-50.html">$50 sale</a> deducts $80.00 — more than the sale was worth. Price the risk in with the <a href="/">Stripe fee calculator</a>, and compare <a href="/stripe-fees-on-100.html">fees on $100</a>, <a href="/stripe-fees-on-500.html">fees on $500</a> and <a href="/stripe-ach-fees.html">ACH fees</a>, where bank payments carry different dispute rules.</p>
+
+<footer>
+<p><a href="/">Stripe Fee Calculator</a> &middot; <a href="/stripe-fees-on-50.html">Stripe fees on $50</a> &middot; <a href="/stripe-fees-on-100.html">Stripe fees on $100</a> &middot; <a href="/stripe-fees-on-500.html">Stripe fees on $500</a> &middot; <a href="/stripe-fees-on-1000.html">Stripe fees on $1,000</a> &middot; <a href="/stripe-international-fees.html">Stripe international fees</a> &middot; <a href="/stripe-dispute-fee.html">Stripe dispute fee</a> &middot; <a href="/privacy.html">Privacy</a> &middot; Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p>
+<p class="disclaimer">Independent tool, not affiliated with or endorsed by Stripe, Inc. Figures are estimates based on published US rates checked against stripe.com/payments/pricing on 2026-12-30; your actual fees depend on your account and payment method.</p>
+</footer>
+</div>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null;if(a&&a.href&&a.hostname&&a.hostname!==location.hostname){try{if(typeof gtag==='function')gtag('event','outbound_click',{link_url:a.href});}catch(err){}}});
+</script>
+</body>
+</html>
