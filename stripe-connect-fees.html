@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe Connect Fees — $2 per Active Account + 0.25% per Payout (2027)</title>
+<meta name="description" content="When your platform handles pricing, Stripe Connect adds $2 per monthly active account plus 0.25% + 25c per payout, on top of card processing. One $100 payout costs $2.50 in Connect fees alone.">
+<link rel="canonical" href="https://stripe-fee-calculator-six.vercel.app/stripe-connect-fees.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stripe Connect Fees — $2 per Active Account + 0.25% per Payout (2027)">
+<meta property="og:description" content="When your platform handles pricing, Stripe Connect adds $2 per monthly active account plus 0.25% + 25c per payout, on top of card processing. One $100 payout costs $2.50 in Connect fees alone.">
+<meta property="og:url" content="https://stripe-fee-calculator-six.vercel.app/stripe-connect-fees.html">
+<meta property="og:image" content="https://stripe-fee-calculator-six.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VNMX6HW81T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VNMX6HW81T');</script>
+<style>
+:root{--paper:#FAFAF6;--ink:#14201A;--green:#0E7C4A;--green-d:#0A5F39;--amber:#E8A33D;--mint:#EAF4EE;--line:#DCE5DE;--muted:#5A6B60}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 56px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px}
+.wordmark{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.14em;font-size:17px}
+.wordmark small{display:block;letter-spacing:.02em;font-weight:500;color:var(--muted);font-size:12px}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,5.4vw,44px);line-height:1.12;margin:0 0 12px}
+h1 .hl{background:linear-gradient(transparent 62%,rgba(232,163,61,.45) 62%)}
+.lede{font-size:17px;color:#33443A;max-width:640px;margin:0 0 26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 6px 24px rgba(20,32,26,.06);margin-bottom:22px}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs button{flex:1;padding:11px;border:1px solid var(--line);background:var(--paper);border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer;color:var(--muted)}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 8px}
+.amount{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:#fff}
+.amount:focus-within{border-color:var(--green)}
+.amount span{font-family:"Space Grotesk",sans-serif;font-size:22px;color:var(--muted)}
+.amount input{flex:1;border:0;outline:0;font:700 30px "Space Grotesk",sans-serif;padding:12px 8px;width:100%;font-variant-numeric:tabular-nums;background:transparent;color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;padding:10px 6px;border:0;background:#fff;font:500 14px Inter,sans-serif;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--mint);color:var(--green-d);font-weight:600}
+.check{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;font-weight:500}
+.check input{width:18px;height:18px;accent-color:var(--green)}
+.receipt{margin-top:22px;background:var(--mint);border:1px dashed #B9D6C4;border-radius:12px;padding:18px 20px}
+.row{display:flex;justify-content:space-between;padding:5px 0;font-variant-numeric:tabular-nums}
+.row.big{font-family:"Space Grotesk",sans-serif;font-size:24px;font-weight:700;border-top:1px solid #B9D6C4;margin-top:8px;padding-top:12px}
+.row .k{color:#33443A}
+.rate-note{font-size:13px;color:var(--muted);margin-top:10px}
+.copy{margin-top:14px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:active{transform:translateY(1px)}
+h2{font-family:"Space Grotesk",sans-serif;font-size:24px;margin:34px 0 12px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--mint);font-size:13px;color:var(--green-d)}
+tr:last-child td{border-bottom:0}
+p{color:#33443A}
+.faq h3{font-size:16px;margin:20px 0 6px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted)}
+footer a{color:var(--green-d)}
+.disclaimer{font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo" aria-hidden="true">%</div><div class="wordmark">FEELEDGER<small>Stripe fee calculator</small></div></header>
+<h1>Stripe Connect fees: $2 per active account, plus 0.25% + 25&cent; per payout</h1>
+<p class="lede"><strong>If your platform handles pricing for its sellers, Stripe Connect costs $2 per monthly active account plus 0.25% + 25&cent; for every payout you send</strong> — on top of card processing (2.9% + 30&cent; for US domestic cards). An account only counts as active in a month when a payout is actually sent to it. If Stripe handles pricing instead, the platform pays no Connect fees and sellers are billed processing directly.</p>
+<h2>What one payout really costs</h2>
+<table>
+<tr><th>Payout to seller</th><th>Payout fee 0.25% + 25&cent;</th><th>+ $2 active account</th><th>Connect total that month</th><th>As % of payout</th></tr>
+<tr><td>$20</td><td>$0.30</td><td>$2.00</td><td>$2.30</td><td>11.5%</td></tr>
+<tr><td>$50</td><td>$0.38</td><td>$2.00</td><td>$2.38</td><td>4.8%</td></tr>
+<tr><td>$100</td><td>$0.50</td><td>$2.00</td><td>$2.50</td><td>2.5%</td></tr>
+<tr><td>$500</td><td>$1.50</td><td>$2.00</td><td>$3.50</td><td>0.7%</td></tr>
+<tr><td>$1,000</td><td>$2.75</td><td>$2.00</td><td>$4.75</td><td>0.48%</td></tr>
+</table>
+<p>Rates checked against stripe.com/connect/pricing on 2027-01-02: $2 per monthly active account, 0.25% + 25&cent; per payout sent, Instant Payouts 1% of payout volume, cross-border payouts starting at 0.25%. The fixed parts are the trap for small sellers: a seller who earns $20 in a month costs you $2.30 in Connect fees before processing — more than a tenth of what they made.</p>
+<h2>Payout frequency is a fee lever</h2>
+<p>The 25&cent; is per payout, so splitting the same money into more payouts costs more. Paying a seller $400 as one monthly payout costs $2.00 + $1.25 = <strong>$3.25</strong> in Connect fees. The same $400 as four weekly $100 payouts costs $2.00 + 4 &times; $0.50 = <strong>$4.00</strong>. Daily payouts are the expensive extreme: 30 payouts of $100 cost $2.00 + 30 &times; $0.50 = <strong>$17.00</strong> on $3,000 paid out. Batching payouts weekly or monthly is the cheapest Connect optimisation there is, and it costs nothing to implement.</p>
+<h2>Connect on top of processing: a worked sale</h2>
+<p>A buyer pays $100 by US domestic card on your marketplace. Processing takes $3.20 (2.9% + 30&cent;), leaving $96.80 before your platform fee. If that seller receives one payout that month and it is this $96.80, Connect adds a $0.49 payout fee (0.25% + 25&cent;) plus the $2.00 active-account fee — so the all-in Stripe cost of that single sale is $3.20 + $0.49 + $2.00 = <strong>$5.69</strong>, and your platform fee has to clear that before you earn anything. Run the processing side for any amount in the <a href="/">Stripe fee calculator</a>, and see <a href="/stripe-billing-fees.html">Stripe Billing fees</a> if you also charge subscriptions.</p>
+<div class="faq">
+<h2>Questions</h2>
+<h3>When is the $2 charged?</h3>
+<p>Only in months when a payout is sent to that connected account's bank account or debit card. A registered seller who earns nothing and receives no payout costs $0 that month.</p>
+<h3>Can I avoid Connect fees entirely?</h3>
+<p>Yes — let Stripe handle pricing for your users. The platform then pays no active-account or payout fees, and each connected account is billed standard processing rates directly. The trade-off is control: you cannot set your own seller pricing the same way.</p>
+<h3>What do Instant Payouts add?</h3>
+<p>1% of the payout volume, on top of the standard payout fee. A $100 instant payout therefore carries $0.50 standard + $1.00 instant = $1.50 in payout fees alone.</p>
+</div>
+<footer>
+<p><a href="/">Stripe Fee Calculator</a> &middot; <a href="/stripe-fees-on-50.html">Stripe fees on $50</a> &middot; <a href="/stripe-fees-on-100.html">Stripe fees on $100</a> &middot; <a href="/stripe-fees-on-500.html">Stripe fees on $500</a> &middot; <a href="/stripe-fees-on-1000.html">Stripe fees on $1,000</a> &middot; <a href="/stripe-international-fees.html">Stripe international fees</a> &middot; <a href="/stripe-billing-fees.html">Stripe Billing fees</a> &middot; <a href="/stripe-dispute-fee.html">Stripe dispute fee</a> &middot; <a href="/privacy.html">Privacy</a> &middot; Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p>
+<p class="disclaimer">Independent tool, not affiliated with or endorsed by Stripe, Inc. Figures are estimates based on published US rates checked against stripe.com/connect/pricing on 2027-01-02; your actual fees depend on your account, plan and payout setup.</p>
+</footer>
+</div>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null;if(a&&a.href&&a.hostname&&a.hostname!==location.hostname){try{if(typeof gtag==='function')gtag('event','outbound_click',{link_url:a.href});}catch(err){}}});
+</script>
+</body>
+</html>
